@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — E.F.M.D.S</title>
+  <link rel="icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    .invoice-a4 { width:210mm; min-height:297mm; padding:18mm; box-sizing:border-box; background:#fff; color:#111; font-family:'Helvetica','Arial',sans-serif; margin:0 auto 20px; box-shadow:0 0 20px rgba(0,0,0,0.3); }
+    .invoice-header { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #1a2a44; padding-bottom:18px; margin-bottom:24px; }
+    .invoice-header .brand { display:flex; align-items:center; gap:12px; }
+    .invoice-header .brand img { width:56px; height:56px; border-radius:12px; }
+    .invoice-header .brand div h2 { font-size:1.4rem; color:#1a2a44; margin:0; }
+    .invoice-header .brand div p { margin:0; font-size:0.75rem; color:#555; }
+    .invoice-title { text-align:right; }
+    .invoice-title h1 { font-size:1.3rem; color:#1a2a44; margin:0 0 6px; }
+    .invoice-title p { margin:2px 0; font-size:0.8rem; color:#555; }
+    .invoice-section { margin-bottom:18px; }
+    .invoice-section h4 { font-size:0.8rem; text-transform:uppercase; color:#888; margin:0 0 8px; letter-spacing:0.05em; }
+    .invoice-section p { margin:3px 0; font-size:0.85rem; color:#333; }
+    .invoice-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:24px; }
+    .invoice-table { width:100%; border-collapse:collapse; margin-bottom:20px; }
+    .invoice-table th { background:#1a2a44; color:#fff; font-size:0.75rem; text-transform:uppercase; padding:10px; text-align:left; }
+    .invoice-table td { padding:10px; border-bottom:1px solid #ddd; font-size:0.85rem; color:#333; }
+    .invoice-table td:last-child, .invoice-table th:last-child { text-align:right; }
+    .invoice-totals { width:320px; margin-left:auto; }
+    .invoice-totals .row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #eee; font-size:0.85rem; color:#333; }
+    .invoice-totals .row.total { font-size:1rem; font-weight:700; color:#1a2a44; border-bottom:2px solid #1a2a44; }
+    .invoice-footer { margin-top:30px; border-top:1px solid #ddd; padding-top:18px; display:flex; justify-content:space-between; align-items:flex-end; }
+    .invoice-footer .terms { font-size:0.75rem; color:#666; max-width:60%; }
+    .invoice-footer .signature { text-align:center; }
+    .invoice-footer .signature .line { border-top:1px solid #333; width:160px; margin-bottom:6px; padding-top:4px; font-size:0.75rem; color:#333; }
+    #qrcode { margin-top:8px; }
+    @media print { body * { visibility:hidden; } #invoice-preview, #invoice-preview * { visibility:visible; } #invoice-preview { position:absolute; left:0; top:0; width:100%; } }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <span>LUANDA · ANGOLA · Kz</span>
+    <span>Entregas em Angola · WhatsApp & Email</span>
+    <span>efmds.com</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="E.F.M.D.S" />
+      <div><strong>E.F.M.D.S</strong><small>tech store</small></div>
+    </a>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Buscar produtos, referências, marcas..." />
+      <button id="search-btn">🔍</button>
+    </div>
+    <div class="header-actions">
+      <span id="header-auth"></span>
+      <a href="cart.html" class="btn-cart">🛒<span id="cart-count">0</span></a>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <a href="index.html">Início</a>
+      <a href="category.html?cat=consolas">Consolas</a>
+      <a href="category.html?cat=pc">PC</a>
+      <a href="category.html?cat=cameras">Câmera</a>
+      <a href="category.html?cat=telefones">Telefone</a>
+      <a href="category.html?cat=gpu">Placa de Vídeo</a>
+      <a href="category.html?cat=placas-mae">Placa Mãe</a>
+      <a href="category.html?cat=jogos">Jogos (Discos)</a>
+      <a href="category.html?cat=ram">Memória RAM</a>
+      <a href="services.html">Prestação de Serviços</a>
+      <a href="order.html">Encomenda</a>
+      <a href="contact.html">Sobre Nós</a>
+    </div>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="container"><h1>Checkout</h1></div>
+</section>
+
+<section class="page-content">
+  <div class="container">
+    <div class="checkout-grid">
+      <div class="checkout-form">
+        <h3>Dados do cliente</h3>
+        <form id="checkout-form" style="margin-top:18px;">
+          <div class="form-group"><label>Nome completo *</label><input type="text" id="c-name" required /></div>
+          <div class="form-group"><label>Telefone *</label><input type="tel" id="c-phone" required /></div>
+          <div class="form-group"><label>Email</label><input type="email" id="c-email" /></div>
+          <div class="form-group"><label>Endereço / Localização *</label><input type="text" id="c-address" required /></div>
+          <div class="form-group">
+            <label>Forma de pagamento *</label>
+            <select id="c-payment" required>
+              <option value="">Escolher...</option>
+              <option value="multicaixa">Multicaixa / Transferência</option>
+              <option value="cash">Pagamento na entrega</option>
+              <option value="whatsapp">Confirmar via WhatsApp</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Forma de contacto preferida *</label>
+            <select id="c-method" required>
+              <option value="">Escolher...</option>
+              <option value="chamada">Chamada</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="email">Email</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Notas adicionais</label><textarea id="c-notes" rows="2"></textarea></div>
+          <button type="submit" class="btn-gold" style="width:100%;">Confirmar encomenda</button>
+        </form>
+      </div>
+
+      <div class="checkout-summary">
+        <h3>Resumo da encomenda</h3>
+        <div id="checkout-items" style="margin:16px 0;"></div>
+        <hr style="border-color:rgba(255,255,255,0.08);" />
+        <div class="line"><span>Subtotal</span><span id="c-subtotal">0 KZ</span></div>
+        <div class="line"><span>IVA (0%)</span><span id="c-iva">0 KZ</span></div>
+        <div class="line"><span>Entrega</span><span id="c-shipping">0 KZ</span></div>
+        <div class="total">Total: <strong id="c-grand">0 KZ</strong></div>
+        <button class="btn-outline-light" id="preview-invoice" style="width:100%;margin-top:12px;">🧾 Pré-visualizar fatura</button>
+        <button class="btn-gold" id="download-pdf" style="width:100%;margin-top:10px;">📄 Descarregar fatura PDF</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand"><a href="index.html" class="logo"><img src="images/logo.png" alt="E.F.M.D.S" /><strong>E.F.M.D.S</strong></a><p id="footer-tagline"></p></div>
+    <div class="footer-col"><h4>CATEGORIAS</h4><ul id="footer-cats"></ul></div>
+    <div class="footer-col"><h4>APOIO AO CLIENTE</h4>
+      <ul><li><a href="services.html">Prestação de Serviços</a></li><li><a href="order.html">Venda por Encomenda</a></li><li><a href="contact.html">Sobre Nós</a></li><li><a href="contact.html">Contactos</a></li></ul>
+    </div>
+    <div class="footer-col"><h4>CONTACTOS</h4><p id="footer-contacts"></p></div>
+  </div>
+  <div class="footer-bottom"><div class="container">© 2026 E.F.M.D.S · efmds.com · Todos os direitos reservados · LUANDA · ANGOLA</div></div>
+</footer>
+
+<!-- Invoice preview modal -->
+<div id="invoice-modal" class="modal-overlay" style="overflow:auto;align-items:flex-start;padding:30px 0;">
+  <div style="position:relative;">
+    <button id="close-invoice" style="position:fixed;top:20px;right:20px;z-index:700;background:var(--card);border:1px solid rgba(255,255,255,0.1);color:var(--text);width:40px;height:40px;border-radius:50%;font-size:1.3rem;cursor:pointer;">×</button>
+    <div id="invoice-preview"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/mail.js"></script>
+<script src="js/cart.js"></script>
+<script>Auth.init();</script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const items = Cart.get();
+  if(!items.length){ location.href='cart.html'; return; }
+  const subtotal = Cart.total();
+  const iva = 0;
+  const shipping = 0;
+  $('checkout-items').innerHTML = items.map(it => `<div class="line"><span>${it.name} × ${it.qty}</span><span>${fmtKz(it.price*it.qty)}</span></div>`).join('');
+  $('c-subtotal').textContent = fmtKz(subtotal);
+  $('c-iva').textContent = fmtKz(iva);
+  $('c-shipping').textContent = fmtKz(shipping);
+  $('c-grand').textContent = fmtKz(subtotal+iva+shipping);
+
+  function makeOrder(){
+    return {
+      id:'FMDS-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(Math.random()*10000).toString().padStart(4,'0'),
+      clientName: $('c-name').value.trim(),
+      clientPhone: $('c-phone').value.trim(),
+      clientEmail: $('c-email').value.trim(),
+      address: $('c-address').value.trim(),
+      payment: $('c-payment').value,
+      method: $('c-method').value,
+      notes: $('c-notes').value.trim(),
+      items: items.map(it => ({id:it.id,name:it.name,ref:it.ref,price:it.price,qty:it.qty})),
+      subtotal, iva, shipping, total: subtotal+iva+shipping,
+      orderType:'checkout', date: new Date().toISOString(), status:'pendente'
+    };
+  }
+
+  function buildInvoiceHTML(order){
+    const cfg = DB.config;
+    const dateStr = new Date(order.date).toLocaleString('pt-AO');
+    const rows = order.items.map(it => `
+      <tr>
+        <td>${it.name}<br><small style="color:#888;">Ref: ${it.ref}</small></td>
+        <td>${it.qty}</td>
+        <td>${fmtKz(it.price)}</td>
+        <td>${fmtKz(it.price * it.qty)}</td>
+      </tr>`).join('');
+    return `
+      <div class="invoice-a4" id="invoice-a4">
+        <div class="invoice-header">
+          <div class="brand">
+            <img src="images/logo.png" alt="E.F.M.D.S" />
+            <div>
+              <h2>E.F.M.D.S</h2>
+              <p>A tua loja de eleição para tecnologia em Angola</p>
+              <p>📍 ${cfg.address} · 📞 ${cfg.phone} · ✉️ ${cfg.email}</p>
+            </div>
+          </div>
+          <div class="invoice-title">
+            <h1>FATURA / COMPROVATIVO</h1>
+            <p><strong>Nº ${order.id}</strong></p>
+            <p>Data de emissão: ${dateStr}</p>
+            <p>Estado: PENDENTE</p>
+          </div>
+        </div>
+
+        <div class="invoice-grid">
+          <div class="invoice-section">
+            <h4>Faturado a</h4>
+            <p><strong>${order.clientName || 'Cliente'}</strong></p>
+            <p>📞 ${order.clientPhone || '—'}</p>
+            <p>✉️ ${order.clientEmail || '—'}</p>
+            <p>📍 ${order.address || '—'}</p>
+          </div>
+          <div class="invoice-section">
+            <h4>Detalhes do pagamento</h4>
+            <p>Método: ${(order.payment||'—').toUpperCase()}</p>
+            <p>Contacto preferido: ${(order.method||'—').toUpperCase()}</p>
+            <p>Moeda: Kwanzas (KZ)</p>
+            <p>IVA: 0% (isento)</p>
+          </div>
+        </div>
+
+        <table class="invoice-table">
+          <thead>
+            <tr><th>Descrição</th><th>Qtd</th><th>Preço unit.</th><th>Total</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+
+        <div class="invoice-totals">
+          <div class="row"><span>Subtotal</span><span>${fmtKz(order.subtotal)}</span></div>
+          <div class="row"><span>IVA (0%)</span><span>${fmtKz(order.iva)}</span></div>
+          <div class="row"><span>Entrega</span><span>${fmtKz(order.shipping)}</span></div>
+          <div class="row total"><span>Total</span><span>${fmtKz(order.total)}</span></div>
+        </div>
+
+        <div class="invoice-footer">
+          <div class="terms">
+            <strong>Observações:</strong><br>${order.notes || 'Nenhuma observação.'}<br><br>
+            Esta fatura é um documento provisório. A encomenda só é confirmada após contacto da E.F.M.D.S.
+            O pagamento deve ser efectuado de acordo com a forma indicada. Para suporte: ${cfg.phone}.
+          </div>
+          <div class="signature">
+            <div id="qrcode"></div>
+            <div class="line" style="margin-top:10px;">Assinatura / Visto E.F.M.D.S</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderInvoice(preview=true){
+    const order = makeOrder();
+    $('invoice-preview').innerHTML = buildInvoiceHTML(order);
+    const qr = document.getElementById('qrcode');
+    if(qr && window.QRCode){
+      qr.innerHTML = '';
+      new QRCode(qr, { text: order.id, width:80, height:80, colorDark:'#1a2a44', colorLight:'#ffffff' });
+    }
+    if(preview) $('invoice-modal').style.display = 'flex';
+    return order;
+  }
+
+  $('checkout-form').onsubmit = e => {
+    e.preventDefault();
+    const order = makeOrder();
+    const orders = DB.orders; orders.push(order); DB.orders = orders;
+    Cart.clear();
+    if(window.Mail) Mail.sendOrderNotification(order, false);
+    alert('Encomenda confirmada! ID: '+order.id);
+    location.href='index.html';
+  };
+
+  $('preview-invoice').onclick = () => renderInvoice(true);
+  $('download-pdf').onclick = () => {
+    const order = renderInvoice(false);
+    const { jsPDF } = window.jspdf;
+    // Use html method for better fidelity if available
+    const el = document.getElementById('invoice-a4');
+    if(jsPDF && jsPDF.API && jsPDF.API.html){
+      const doc = new jsPDF('p','mm','a4');
+      doc.html(el, { callback: d => { d.save('FMDS-fatura-'+order.id+'.pdf'); }, x:5, y:5, width:200 });
+    } else {
+      const doc = new jsPDF('p','mm','a4');
+      doc.setFontSize(16); doc.setTextColor(26,42,68); doc.text('E.F.M.D.S — FATURA', 14, 20);
+      doc.setFontSize(10); doc.setTextColor(80,80,80);
+      doc.text('Nº: '+order.id, 14, 30);
+      doc.text('Data: '+new Date(order.date).toLocaleString('pt-AO'), 14, 36);
+      doc.text('Cliente: '+order.clientName, 14, 46);
+      doc.text('Telefone: '+order.clientPhone, 14, 52);
+      doc.text('Email: '+(order.clientEmail||''), 14, 58);
+      doc.text('Endereco: '+(order.address||''), 14, 64);
+      let y=78; doc.setTextColor(26,42,68); doc.text('Itens:', 14, y); y+=8;
+      doc.setTextColor(60,60,60);
+      order.items.forEach(it => { doc.text(`${it.name} (Ref:${it.ref}) x${it.qty} — ${fmtKz(it.price*it.qty)}`, 14, y); y+=7; });
+      doc.setTextColor(26,42,68); doc.setFontSize(12);
+      doc.text('TOTAL: '+fmtKz(order.total), 14, y+10);
+      doc.save('FMDS-fatura-'+order.id+'.pdf');
+    }
+  };
+  $('close-invoice').onclick = () => { $('invoice-modal').style.display = 'none'; };
+  $('invoice-modal').onclick = e => { if(e.target === $('invoice-modal')) $('invoice-modal').style.display='none'; };
+
+  const cfg = DB.config;
+  $('footer-tagline').textContent = cfg.subTagline;
+  $('footer-contacts').innerHTML = `📍 ${cfg.address}<br>📞 ${cfg.phone}<br>✉️ ${cfg.email}`;
+  $('footer-cats').innerHTML = DB.categories.map(c=>`<li><a href="category.html?cat=${c.slug}">${c.name}</a></li>`).join('');
+  Cart.updateCount();
+})();
+</script>
+</body>
+</html>

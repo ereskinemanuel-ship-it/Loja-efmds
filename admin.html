@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin — E.F.M.D.S</title>
+  <link rel="icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="images/logo.png" alt="E.F.M.D.S" />
+      <span>Admin E.F.M.D.S</span>
+    </div>
+    <nav>
+      <button data-section="dashboard" class="active">Dashboard</button>
+      <button data-section="products">Produtos</button>
+      <button data-section="services">Serviços</button>
+      <button data-section="orders">Encomendas</button>
+      <button data-section="service-requests">Pedidos de Serviço</button>
+      <button data-section="curiosities">Curiosidades</button>
+      <button data-section="settings">Email / Configurações</button>
+    </nav>
+    <div style="margin-top:auto;padding:14px;border-top:1px solid rgba(255,255,255,0.04);">
+      <p style="font-size:0.8rem;color:var(--text-2);margin-bottom:8px;" id="admin-email"></p>
+      <button class="btn-outline-light" id="logout" style="width:100%;">Sair</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <section id="dashboard" class="admin-section active">
+      <div class="topbar"><h1>Dashboard</h1></div>
+      <div class="grid-3">
+        <div class="stat-card"><h4>Produtos</h4><div class="value" id="stat-products">0</div></div>
+        <div class="stat-card"><h4>Encomendas</h4><div class="value" id="stat-orders">0</div></div>
+        <div class="stat-card"><h4>Pendentes</h4><div class="value" id="stat-pending">0</div></div>
+        <div class="stat-card"><h4>Pedidos de serviço</h4><div class="value" id="stat-services">0</div></div>
+      </div>
+    </section>
+
+    <section id="products" class="admin-section">
+      <div class="topbar"><h1>Produtos</h1><button class="btn-gold" id="new-product">+ Novo produto</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Imagem</th><th>Ref</th><th>Nome</th><th>Categoria</th><th>Preço</th><th>Estado</th><th>Acções</th></tr></thead>
+          <tbody id="product-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="services" class="admin-section">
+      <div class="topbar"><h1>Serviços</h1><button class="btn-gold" id="new-service">+ Novo serviço</button></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Título</th><th>Descrição</th><th>Preço</th><th>Acções</th></tr></thead><tbody id="service-rows"></tbody></table>
+      </div>
+    </section>
+
+    <section id="orders" class="admin-section">
+      <div class="topbar"><h1>Encomendas</h1></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>ID</th><th>Data</th><th>Cliente</th><th>Produto/Ref</th><th>Tipo</th><th>Total</th><th>Estado</th><th>Acções</th></tr></thead><tbody id="order-rows"></tbody></table>
+      </div>
+    </section>
+
+    <section id="service-requests" class="admin-section">
+      <div class="topbar"><h1>Pedidos de Serviço</h1></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>ID</th><th>Data</th><th>Serviço</th><th>Cliente</th><th>Contacto</th><th>Acções</th></tr></thead><tbody id="service-request-rows"></tbody></table>
+      </div>
+    </section>
+
+    <section id="curiosities" class="admin-section">
+      <div class="topbar"><h1>Curiosidades (Homepage)</h1></div>
+      <form id="curiosity-form" class="checkout-form" style="max-width:720px;">
+        <div id="curiosity-list"></div>
+        <div class="actions" style="margin-top:16px;">
+          <button type="button" class="btn-outline-light" id="add-curiosity">+ Adicionar curiosidade</button>
+          <button type="submit" class="btn-gold">Guardar curiosidades</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="settings" class="admin-section">
+      <div class="topbar"><h1>Configuração de Email / Notificações</h1></div>
+      <form id="mail-form" class="checkout-form" style="max-width:720px;">
+        <div class="form-group"><label>Provedor</label><select id="mail-provider"><option value="mailto">mailto (cliente de email)</option><option value="emailjs">EmailJS</option><option value="formspree">Formspree</option><option value="webhook">Webhook</option></select></div>
+        <div class="form-group"><label>Email do admin *</label><input type="email" id="mail-admin-email" required /></div>
+        <div data-provider-group="emailjs">
+          <div class="form-group"><label>Service ID</label><input type="text" id="mail-emailjs-service" /></div>
+          <div class="form-group"><label>Template ID</label><input type="text" id="mail-emailjs-template" /></div>
+          <div class="form-group"><label>Public Key</label><input type="text" id="mail-emailjs-key" /></div>
+        </div>
+        <div data-provider-group="formspree"><div class="form-group"><label>Endpoint Formspree</label><input type="url" id="mail-formspree" /></div></div>
+        <div data-provider-group="webhook"><div class="form-group"><label>Webhook URL</label><input type="url" id="mail-webhook" /></div></div>
+        <div class="form-group"><label>Assunto</label><input type="text" id="mail-subject" /></div>
+        <div class="form-group"><label>Corpo do email (template)</label><textarea id="mail-body" rows="6"></textarea></div>
+        <div class="actions"><button type="submit" class="btn-gold">Guardar configuração</button><button type="button" class="btn-outline-light" id="test-mail">Testar email</button></div>
+      </form>
+
+      <hr style="border-color:rgba(255,255,255,0.08);margin:30px 0;" />
+      <div class="topbar"><h1>Backup e Restauro</h1></div>
+      <div class="actions">
+        <button class="btn-gold" id="backup-btn">💾 Descarregar backup (.json)</button>
+        <label class="btn-outline-light" style="cursor:pointer;">Restaurar backup<input type="file" id="restore-file" accept="application/json" hidden /></label>
+      </div>
+      <p class="hint" id="backup-msg"></p>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal" style="width:min(760px,92%);">
+      <h3 id="pm-title">Novo produto</h3>
+      <form id="product-form" style="margin-top:18px;">
+        <input type="hidden" id="pm-id" />
+        <div class="form-row">
+          <div class="form-group"><label>Referência *</label><input type="text" id="pm-ref" required /></div>
+          <div class="form-group"><label>Nome *</label><input type="text" id="pm-name" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Categoria *</label><select id="pm-category" required></select></div>
+          <div class="form-group"><label>Estado *</label><select id="pm-status" required><option value="disponivel">Disponível</option><option value="reservado">Reservado</option><option value="esgotado">Esgotado</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Preço (KZ) *</label><input type="number" id="pm-price" required min="0" /></div>
+          <div class="form-group"><label>Preço antigo (promo)</label><input type="number" id="pm-old-price" min="0" /></div>
+        </div>
+        <div class="form-group"><label>Descrição</label><textarea id="pm-desc" rows="2"></textarea></div>
+        <fieldset style="border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px;margin-bottom:18px;">
+          <legend style="color:var(--text-2);font-size:0.8rem;">Especificações (chave: valor)</legend>
+          <div id="pm-specs"></div>
+          <button type="button" class="btn-outline-light" id="add-spec">+ Adicionar especificação</button>
+        </fieldset>
+        <div class="form-group"><label>Imagens do carrossel</label><input type="file" id="pm-images" accept="image/*" multiple /></div>
+        <div id="pm-preview" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;"></div>
+        <div class="actions"><button type="submit" class="btn-gold">Guardar</button><button type="button" class="btn-outline-light" id="close-product">Cancelar</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="service-modal">
+    <div class="modal">
+      <h3 id="sm-title">Novo serviço</h3>
+      <form id="service-form" style="margin-top:18px;">
+        <input type="hidden" id="sm-id" />
+        <div class="form-group"><label>Título *</label><input type="text" id="sm-title-input" required /></div>
+        <div class="form-group"><label>Descrição *</label><textarea id="sm-desc" rows="3" required></textarea></div>
+        <div class="form-group"><label>Preço / Texto *</label><input type="text" id="sm-price" required /></div>
+        <div class="actions"><button type="submit" class="btn-gold">Guardar</button><button type="button" class="btn-outline-light" id="close-service">Cancelar</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/mail.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recuperar Admin — E.F.M.D.S</title>
+  <link rel="icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="login-wrap">
+
+<div class="login-box">
+  <div class="login-logo">
+    <img src="images/logo.png" alt="E.F.M.D.S" />
+    <span>E.F.M.D.S</span>
+  </div>
+  <h3>Recuperar acesso admin</h3>
+  <form id="reset-form">
+    <input type="password" id="r-key" placeholder="Chave mestra" required />
+    <input type="email" id="r-email" placeholder="Novo email admin" required />
+    <input type="password" id="r-password" placeholder="Nova palavra-passe" required />
+    <button type="submit" class="btn-gold">Redefinir credenciais</button>
+    <p style="color:var(--danger);font-size:0.8rem;text-align:center;" id="reset-error"></p>
+  </form>
+  <a href="#" id="back-to-login" style="color:var(--text-2);font-size:0.85rem;">← Voltar ao site</a>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script>
+(function(){
+  DB.init();
+  document.getElementById('reset-form').onsubmit = e => {
+    e.preventDefault();
+    const key = document.getElementById('r-key').value;
+    if(key !== 'FMDS-MESTRE-2026'){ document.getElementById('reset-error').textContent='Chave mestra incorreta.'; return; }
+    const email = document.getElementById('r-email').value.trim();
+    const password = document.getElementById('r-password').value;
+    DB.admin = {...DB.admin, email, password};
+    alert('Credenciais de admin actualizadas. Faça login com o novo email.');
+    location.href='index.html';
+  };
+  document.getElementById('back-to-login').onclick = e => { e.preventDefault(); location.href='index.html'; };
+})();
+</script>
+</body>
+</html>

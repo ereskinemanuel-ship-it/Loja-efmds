@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — E.F.M.D.S</title>
+  <link rel="icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="login-wrap">
+
+<div class="login-box">
+  <div class="login-logo">
+    <img src="images/logo.png" alt="E.F.M.D.S" />
+    <span>E.F.M.D.S</span>
+  </div>
+  <h3>Entrar</h3>
+  <p class="hint">Cliente ou administrador</p>
+  <form id="login-form">
+    <input type="email" id="l-email" placeholder="Email" required />
+    <input type="password" id="l-password" placeholder="Palavra-passe" required />
+    <button type="submit" class="btn-gold">Entrar</button>
+    <p style="color:var(--danger);font-size:0.8rem;text-align:center;" id="login-error"></p>
+  </form>
+  <p class="hint">Esqueceu a senha de admin? <a href="reset-admin.html" style="color:var(--gold);">Recuperar acesso</a></p>
+  <a href="index.html" style="color:var(--text-2);font-size:0.85rem;">← Voltar ao site</a>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script>
+(function(){
+  DB.init();
+  document.getElementById('login-form').onsubmit = e => {
+    e.preventDefault();
+    const email = document.getElementById('l-email').value.trim();
+    const pass = document.getElementById('l-password').value;
+    const admin = DB.admin;
+    if(email.toLowerCase() === admin.email.toLowerCase() && pass === admin.password){
+      sessionStorage.setItem('fmds_user', JSON.stringify({type:'admin',email}));
+      location.href='admin.html'; return;
+    }
+    const user = DB.users.find(u => u.email.toLowerCase()===email.toLowerCase() && u.password===pass);
+    if(user){ sessionStorage.setItem('fmds_user', JSON.stringify({type:'client',email,id:user.id})); location.href='index.html'; return; }
+    document.getElementById('login-error').textContent = 'Credenciais inválidas.';
+  };
+})();
+</script>
+</body>
+</html>

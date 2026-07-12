@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categoria — E.F.M.D.S</title>
+  <link rel="icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <span>LUANDA · ANGOLA · KZ</span>
+    <span>Entregas em Angola · WhatsApp & Email</span>
+    <span>efmds.com</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="E.F.M.D.S" />
+      <div><strong>E.F.M.D.S</strong><small>tech store</small></div>
+    </a>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Buscar produtos, referências, marcas..." />
+      <button id="search-btn">🔍</button>
+    </div>
+    <div class="header-actions">
+      <span id="header-auth"></span>
+      <a href="cart.html" class="btn-cart">🛒<span id="cart-count">0</span></a>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <a href="index.html">Início</a>
+      <a href="category.html?cat=consolas" data-nav="consolas">Consolas</a>
+      <a href="category.html?cat=pc" data-nav="pc">PC</a>
+      <a href="category.html?cat=cameras" data-nav="cameras">Câmera</a>
+      <a href="category.html?cat=telefones" data-nav="telefones">Telefone</a>
+      <a href="category.html?cat=gpu" data-nav="gpu">Placa de Vídeo</a>
+      <a href="category.html?cat=placas-mae" data-nav="placas-mae">Placa Mãe</a>
+      <a href="category.html?cat=jogos" data-nav="jogos">Jogos (Discos)</a>
+      <a href="category.html?cat=ram" data-nav="ram">Memória RAM</a>
+      <a href="services.html">Prestação de Serviços</a>
+      <a href="order.html">Encomenda</a>
+      <a href="contact.html">Sobre Nós</a>
+    </div>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1 id="category-title">Categoria</h1>
+    <p id="category-desc"></p>
+  </div>
+</section>
+
+<section class="page-content">
+  <div class="container">
+    <div class="products-grid" id="category-products"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><img src="images/logo.png" alt="E.F.M.D.S" /><strong>E.F.M.D.S</strong></a>
+      <p id="footer-tagline"></p>
+    </div>
+    <div class="footer-col"><h4>CATEGORIAS</h4><ul id="footer-cats"></ul></div>
+    <div class="footer-col"><h4>APOIO AO CLIENTE</h4>
+      <ul><li><a href="services.html">Prestação de Serviços</a></li><li><a href="order.html">Fazer Encomenda</a></li><li><a href="contact.html">Contactos</a></li></ul>
+    </div>
+    <div class="footer-col"><h4>CONTACTOS</h4><p id="footer-contacts"></p></div>
+  </div>
+  <div class="footer-bottom"><div class="container">© 2026 E.F.M.D.S. Todos os direitos reservados.</div></div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script>Auth.init();</script>
+<script>
+(function(){
+  const params = new URLSearchParams(location.search);
+  const slug = params.get('cat') || params.get('slug') || '';
+  const q = params.get('q') || '';
+  const cat = DB.categories.find(c => c.slug === slug);
+  document.getElementById('category-title').textContent = cat ? cat.name : (q ? 'Resultados da pesquisa' : 'Categoria');
+  document.getElementById('category-desc').textContent = cat ? (q ? '' : '0 produto(s) disponível(is). Preços em Kwanzas · Entrega em Angola.') : (q ? '"' + q + '"' : '');
+  let products = DB.products;
+  if (cat) products = products.filter(p => p.categoryId === cat.id);
+  if (q) {
+    const low = q.toLowerCase();
+    products = products.filter(p => p.name.toLowerCase().includes(low) || p.ref.toLowerCase().includes(low));
+  }
+  const grid = document.getElementById('category-products');
+  if(products.length){
+    grid.innerHTML = products.map(productCard).join('');
+  } else {
+    grid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:60px 20px;background:var(--card);border-radius:20px;border:1px dashed rgba(255,255,255,0.08);">
+        <p style="letter-spacing:0.1em;font-size:0.75rem;color:var(--text-3);text-transform:uppercase;margin-bottom:12px;">Sem produtos</p>
+        <p style="color:var(--text-2);margin-bottom:22px;">Ainda não há produtos nesta categoria. Volte em breve ou faça uma encomenda personalizada.</p>
+        <a href="order.html" class="btn-gold">Encomendar</a>
+      </div>`;
+  }
+  document.querySelectorAll('[data-nav="'+slug+'"]').forEach(el => el.classList.add('active'));
+  Cart.updateCount();
+})();
+</script>
+</body>
+</html>

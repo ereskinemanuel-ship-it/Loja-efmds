@@ -1,0 +1,64 @@
+O utilizador reportou vários problemas e pediu melhorias. Resolve tudo isto no projecto actual, actualizando depois o /original, /teste e o loja-ao-final.zip.
+
+## Problemas a corrigir
+
+1. **Login admin não funciona**
+   - Corrige a validação de login para admin (email: geral@efmds.com, senha: 02051999Ere*).
+   - Garante que após login correcto o utilizador entra em admin.html.
+   - Se houver dados corrompidos no localStorage/sessionStorage, faz limpeza segura ou usa reset-admin.html.
+   - Adiciona mensagens de erro claras quando credenciais estiverem erradas.
+
+2. **Menus não organizados / produtos em categorias erradas**
+   - Reorganiza os produtos de exemplo no data.js/localStorage para que cada produto apareça na categoria correcta.
+   - Categorias obrigatórias: Consolas, PC, Câmera, Telefone, Placa de Vídeo, Placa Mãe, Jogos (Discos), Memória RAM.
+   - Cada categoria deve ter pelo menos 2 produtos de exemplo (incluindo as que estão vazias como PC).
+
+3. **Replicar layout das imagens em TODO o site**
+   - Analisa as 6 screenshots enviadas pelo utilizador (caminhos abaixo) e garante que TODOS os produtos e categorias usam exactamente esse layout, frases e estrutura.
+   - Caminhos das imagens:
+     - C:\Users\Ereskine Manuel\.verdent\storage\profiles\prod-s1\workspaces\749793435443396608--proj_73925ba88e8721bf\shared\blobs\sha256\22\c1\22c10cdf9445b756115a2b0589b32e38254a515a95121fc75500d678d62abb1d
+     - C:\Users\Ereskine Manuel\.verdent\storage\profiles\prod-s1\workspaces\749793435443396608--proj_73925ba88e8721bf\shared\blobs\sha256\88\0e\880ef4ce6ad5699f2cfc7dbada1741d6f53891f5cfaaa5c3be429d9d9eeea95c
+     - C:\Users\Ereskine Manuel\.verdent\storage\profiles\prod-s1\workspaces\749793435443396608--proj_73925ba88e8721bf\shared\blobs\sha256\f1\70\f1703b67b4852baddb9d0688eecfca3e59cbf1f7c575389835eea17c4a7f1589
+     - C:\Users\Ereskine Manuel\.verdent\storage\profiles\prod-s1\workspaces\749793435443396608--proj_73925ba88e8721bf\shared\blobs\sha256\8e\a9\8ea9d0b9b2dfef2919d851773088fe46dd7d1d44f44429da4c7ce6d132764bd2
+     - C:\Users\Ereskine Manuel\.verdent\storage\profiles\prod-s1\workspaces\749793435443396608--proj_73925ba88e8721bf\shared\blobs\sha256\1d\0f\1d0fc601200f4122feaf9ad6d964b34be18a769651bfa5caf5749502f2fb0f10
+     - C:\Users\Ereskine Manuel\.verdent\storage\profiles\prod-s1\workspaces\749793435443396608--proj_73925ba88e8721bf\shared\blobs\sha256\2c\59\2c596a8c73b329a559b715393fe6d0bb922f9968ecd77bc28c527a01e3caa89f
+
+4. **Login deve abrir num modal, não numa página em branco**
+   - Quando clicar em "Entrar" no header, abre um modal de login por cima da página actual.
+   - A página de fundo fica visível (sem redireccionar para login.html).
+   - Mantém login.html como fallback para link directo, mas o comportamento principal é o modal.
+   - O modal funciona em todas as páginas (index, category, product, services, etc.).
+
+5. **Clique num produto leva directamente aos detalhes**
+   - Confirma que todos os cards de produto (homepage, categorias, resultados de pesquisa) têm link correcto para product.html?id=ID_DO_PRODUTO.
+   - Corrige qualquer link partido.
+
+6. **Fatura / Comprovativo mais sério e complexo**
+   - Cria um layout profissional A4 para o recibo/comprovativo no checkout.
+   - Deve conter:
+     - Cabeçalho com logo, nome E.F.M.D.S, morada (Luanda, Angola), telefone +244940168134, email pedidos@efmds.com.
+     - Título "FATURA / COMPROVATIVO".
+     - Número do recibo (ex: FMDS-20260710-001) e data.
+     - Dados do cliente (nome, email, telefone, morada se disponível).
+     - Tabela de itens: descrição, quantidade, preço unitário, total.
+     - Subtotal, IVA (0% ou campo para indicar), Total.
+     - Secção de pagamento (método, estado).
+     - Observações e termos.
+     - QR code ou código de barras simulado (pode ser um SVG gerado dinamicamente).
+     - Assinatura/digitalização.
+   - Botão "Descarregar PDF" funcional.
+
+## Caminho actual do projecto
+O código-fonte a editar está em: C:\Users\Ereskine Manuel\.verdent\workspace\loja-ao-unzipped
+
+## Depois de corrigir
+1. Copia a pasta actualizada para C:\Users\Ereskine Manuel\.verdent\workspace\original
+2. Cria C:\Users\Ereskine Manuel\.verdent\workspace\teste com cópia funcional + TESTES.md actualizado
+3. Gera C:\Users\Ereskine Manuel\.verdent\workspace\loja-ao-final.zip a partir de /original
+4. Testa visualmente pelo menos: login admin, login modal, categorias com produtos, clique em produto, fatura PDF.
+
+No final, reporta:
+- Caminho exacto do ficheiro .zip final
+- Credenciais de admin
+- Lista de correções feitas
+- Se alguma funcionalidade ainda não está 100%

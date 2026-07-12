@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encomenda — E.F.M.D.S</title>
+  <link rel="icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <span>LUANDA · ANGOLA · KZ</span>
+    <span>Entregas em Angola · WhatsApp & Email</span>
+    <span>efmds.com</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="E.F.M.D.S" />
+      <div><strong>E.F.M.D.S</strong><small>tech store</small></div>
+    </a>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Buscar produtos, referências, marcas..." />
+      <button id="search-btn">🔍</button>
+    </div>
+    <div class="header-actions">
+      <span id="header-auth"></span>
+      <a href="cart.html" class="btn-cart">🛒<span id="cart-count">0</span></a>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <a href="index.html">Início</a>
+      <a href="category.html?cat=consolas">Consolas</a>
+      <a href="category.html?cat=pc">PC</a>
+      <a href="category.html?cat=cameras">Câmera</a>
+      <a href="category.html?cat=telefones">Telefone</a>
+      <a href="category.html?cat=gpu">Placa de Vídeo</a>
+      <a href="category.html?cat=placas-mae">Placa Mãe</a>
+      <a href="category.html?cat=jogos">Jogos (Discos)</a>
+      <a href="category.html?cat=ram">Memória RAM</a>
+      <a href="services.html">Prestação de Serviços</a>
+      <a href="order.html" class="active">Encomenda</a>
+      <a href="contact.html">Sobre Nós</a>
+    </div>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="container"><h1>Encomenda</h1><p>Peça artigos em stock ou reserve artigos por encomenda.</p></div>
+</section>
+
+<section class="page-content">
+  <div class="container">
+    <div class="tabs" style="display:flex;gap:10px;margin-bottom:20px;">
+      <button class="btn-gold" id="tab-encomenda">Encomenda (stock)</button>
+      <button class="btn-outline-light" id="tab-venda">Venda por Encomenda (sinal 50%)</button>
+    </div>
+    <div id="order-blocked" style="display:none;background:rgba(239,68,68,0.15);padding:16px;border-radius:12px;margin-bottom:20px;color:#fff;">Já tem uma encomenda pendente. Aguarde o processamento antes de fazer nova encomenda.</div>
+    <form id="order-form" class="order-form">
+      <div class="form-group"><label>Referência do produto</label><input type="text" id="o-ref" placeholder="Ex: PS5-SLIM-1TB-001" required autocomplete="off" /><div id="ref-suggestions" style="background:var(--card);border-radius:8px;overflow:hidden;margin-top:4px;"></div></div>
+      <div class="form-row">
+        <div class="form-group"><label>Nome do produto</label><input type="text" id="o-name" readonly /></div>
+        <div class="form-group"><label>Preço (KZ)</label><input type="text" id="o-price" readonly /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Nome completo</label><input type="text" id="o-client" required /></div>
+        <div class="form-group"><label>Telefone</label><input type="tel" id="o-phone" required /></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" id="o-email" /></div>
+      <div class="form-group"><label>Forma de contacto preferida *</label><select id="o-method" required><option value="">Escolher...</option><option value="chamada">Chamada</option><option value="whatsapp">WhatsApp</option><option value="email">Email</option></select></div>
+      <div class="form-group"><label>Observações</label><textarea id="o-notes" rows="3"></textarea></div>
+      <input type="hidden" id="o-type" value="encomenda" />
+      <p class="muted" id="sinal-info" style="color:var(--gold);margin-bottom:14px;"></p>
+      <button type="submit" class="btn-gold" id="o-submit">Encomendar</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand"><a href="index.html" class="logo"><img src="images/logo.png" alt="E.F.M.D.S" /><strong>E.F.M.D.S</strong></a><p id="footer-tagline"></p></div>
+    <div class="footer-col"><h4>CATEGORIAS</h4><ul id="footer-cats"></ul></div>
+    <div class="footer-col"><h4>APOIO AO CLIENTE</h4><ul><li><a href="services.html">Prestação de Serviços</a></li><li><a href="order.html">Fazer Encomenda</a></li><li><a href="contact.html">Contactos</a></li></ul></div>
+    <div class="footer-col"><h4>CONTACTOS</h4><p id="footer-contacts"></p></div>
+  </div>
+  <div class="footer-bottom"><div class="container">© 2026 E.F.M.D.S. Todos os direitos reservados.</div></div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/mail.js"></script>
+<script src="js/cart.js"></script>
+<script>Auth.init();</script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const typeInput = $('o-type');
+  function setTab(type){
+    typeInput.value = type;
+    $('tab-encomenda').className = type==='encomenda'?'btn-gold':'btn-outline-light';
+    $('tab-venda').className = type==='venda-por-encomenda'?'btn-gold':'btn-outline-light';
+    updateSinalInfo();
+  }
+  $('tab-encomenda').onclick = () => setTab('encomenda');
+  $('tab-venda').onclick = () => setTab('venda-por-encomenda');
+  function updateSinalInfo(){ const p = getProduct(); $('sinal-info').textContent = typeInput.value==='venda-por-encomenda' && p ? `Será solicitado um sinal de 50% (${fmtKz(Math.round(p.price*0.5))}) para reservar este artigo.` : ''; }
+  function getProduct(){ return DB.products.find(x => x.ref.toLowerCase() === ($('o-ref').value||'').trim().toLowerCase()); }
+  function fill(p){ $('o-name').value = p ? p.name : ''; $('o-price').value = p ? fmtKz(p.price) : ''; updateSinalInfo(); }
+  $('o-ref').addEventListener('input', e => {
+    const val = e.target.value.trim().toLowerCase();
+    const p = DB.products.find(x => x.ref.toLowerCase() === val);
+    fill(p);
+    if(val.length < 2){ $('ref-suggestions').innerHTML=''; return; }
+    const matches = DB.products.filter(x => x.ref.toLowerCase().includes(val) || x.name.toLowerCase().includes(val));
+    $('ref-suggestions').innerHTML = matches.slice(0,6).map(m => `<div class="suggestion" data-ref="${m.ref}" style="padding:10px;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;"><strong>${m.ref}</strong> — ${m.name} — ${fmtKz(m.price)}</div>`).join('');
+  });
+  $('ref-suggestions').onclick = e => { const s=e.target.closest('.suggestion'); if(!s) return; $('o-ref').value=s.dataset.ref; fill(getProduct()); $('ref-suggestions').innerHTML=''; };
+  function hasOpenOrder(){ return DB.orders.some(o => (o.clientPhone===$('o-phone').value.trim() || o.clientEmail===($('o-email').value||'').trim()) && o.status==='pendente'); }
+  $('o-phone').addEventListener('input', () => { const blocked=hasOpenOrder(); $('order-blocked').style.display = blocked?'block':'none'; $('o-submit').disabled = blocked; });
+  const urlRef = new URLSearchParams(location.search).get('ref'); if(urlRef){ $('o-ref').value=urlRef; fill(getProduct()); }
+  $('order-form').onsubmit = e => {
+    e.preventDefault();
+    const p = getProduct(); if(!p){ alert('Referência inválida. Use as sugestões.'); return; }
+    if(!confirm('Confirmar encomenda?')) return;
+    const order = { id:'ENC-'+Date.now().toString(36).toUpperCase(), clientName: $('o-client').value.trim(), clientPhone: $('o-phone').value.trim(), clientEmail: $('o-email').value.trim(), productId: p.id, productRef: p.ref, productName: p.name, productImage: p.images[0]||PLACEHOLDER(p.name), price: p.price, orderType: typeInput.value, method: $('o-method').value, notes: $('o-notes').value.trim(), date: new Date().toISOString(), status:'pendente' };
+    const orders = DB.orders; orders.push(order); DB.orders = orders;
+    if(window.Mail) Mail.sendOrderNotification(order, false);
+    alert('Encomenda registada com sucesso! ID: '+order.id+'\nVai receber contacto brevemente.');
+    location.href='index.html';
+  };
+  Cart.updateCount();
+})();
+</script>
+</body>
+</html>

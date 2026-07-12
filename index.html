@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E.F.M.D.S | Tech Store — Angola</title>
+  <link rel="icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <span>LUANDA · ANGOLA · KZ</span>
+    <span>Entregas em Angola · WhatsApp & Email</span>
+    <span>efmds.com</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="E.F.M.D.S" />
+      <div>
+        <strong>E.F.M.D.S</strong>
+        <small>tech store</small>
+      </div>
+    </a>
+
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Buscar produtos, referências, marcas..." />
+      <button id="search-btn">🔍</button>
+    </div>
+
+    <div class="header-actions">
+      <span id="header-auth"></span>
+      <a href="cart.html" class="btn-cart">🛒<span id="cart-count">0</span></a>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="active">Início</a>
+      <a href="category.html?cat=consolas">Consolas</a>
+      <a href="category.html?cat=pc">PC</a>
+      <a href="category.html?cat=cameras">Câmera</a>
+      <a href="category.html?cat=telefones">Telefone</a>
+      <a href="category.html?cat=gpu">Placa de Vídeo</a>
+      <a href="category.html?cat=placas-mae">Placa Mãe</a>
+      <a href="category.html?cat=jogos">Jogos (Discos)</a>
+      <a href="category.html?cat=ram">Memória RAM</a>
+      <a href="services.html">Prestação de Serviços</a>
+      <a href="order.html">Encomenda</a>
+      <a href="contact.html">Sobre Nós</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <span class="hero-badge">✦ TECNOLOGIA PREMIUM · LUANDA</span>
+      <h1>A Melhor <span>Tecnologia</span> em <span>Angola</span></h1>
+      <p>Consolas, PCs, câmeras, telefones e acessórios com os melhores preços em Kwanzas. Entregas em Luanda.</p>
+      <div class="hero-actions">
+        <a href="category.html?cat=consolas" class="btn-gold">Explorar Loja →</a>
+        <a href="services.html" class="btn-outline-light">Prestação de Serviços</a>
+      </div>
+      <div class="hero-features">
+        <div><span>🚚</span><strong>Entrega Rápida</strong><small>Em toda Angola</small></div>
+        <div><span>🛡️</span><strong>Garantia</strong><small>Todos os produtos</small></div>
+        <div><span>🎧</span><strong>Suporte</strong><small>Chamada · WhatsApp</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section categories-section">
+  <div class="container">
+    <div class="section-header">
+      <small>CATEGORIAS</small>
+      <h2>Explora por categoria</h2>
+    </div>
+    <div class="categories-grid" id="categories-grid"></div>
+  </div>
+</section>
+
+<section class="section featured-section">
+  <div class="container">
+    <div class="section-header row">
+      <div>
+        <small>01 · DESTAQUES</small>
+        <h2>Em Destaque</h2>
+        <p>Os nossos produtos mais populares e recomendados.</p>
+      </div>
+      <a href="category.html?cat=consolas" class="link-arrow">Ver tudo →</a>
+    </div>
+    <div class="products-grid" id="featured-grid"></div>
+  </div>
+</section>
+
+<section class="section new-section">
+  <div class="container">
+    <div class="section-header row">
+      <div>
+        <small>02 · NOVIDADES</small>
+        <h2>Chegadas Recentes</h2>
+        <p>Os últimos produtos adicionados à nossa loja.</p>
+      </div>
+      <a href="category.html?cat=consolas" class="link-arrow">Ver tudo →</a>
+    </div>
+    <div class="products-grid" id="new-grid"></div>
+  </div>
+</section>
+
+<section class="section curios-section">
+  <div class="container">
+    <div class="section-header row">
+      <div>
+        <small>03 · CURIOSIDADES</small>
+        <span class="sabia-badge">💡 SABIA QUE...</span>
+        <h2>Curiosidades</h2>
+        <p>Factos surpreendentes sobre a tecnologia que usas todos os dias.</p>
+      </div>
+    </div>
+    <div class="curios-grid" id="curios-grid"></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <div>
+        <small>SERVIÇO PERSONALIZADO</small>
+        <h2>Não encontra o produto?</h2>
+        <p>Faça uma encomenda personalizada — indique a referência ou descrição, e nós tratamos do resto.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="order.html" class="btn-white">Fazer Encomenda</a>
+        <a href="services.html" class="btn-outline-white">Ver Serviços</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="E.F.M.D.S" />
+        <strong>E.F.M.D.S</strong>
+      </a>
+      <p id="footer-tagline">A melhor tecnologia em Angola.</p>
+    </div>
+    <div class="footer-col">
+      <h4>CATEGORIAS</h4>
+      <ul id="footer-cats"></ul>
+    </div>
+    <div class="footer-col">
+      <h4>APOIO AO CLIENTE</h4>
+        <ul>
+        <li><a href="services.html">Prestação de Serviços</a></li>
+        <li><a href="order.html">Venda por Encomenda</a></li>
+        <li><a href="contact.html">Sobre Nós</a></li>
+        <li><a href="contact.html">Contactos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>CONTACTOS</h4>
+      <p id="footer-contacts"></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">© 2026 E.F.M.D.S · efmds.com · Todos os direitos reservados · LUANDA · ANGOLA</div>
+  </div>
+</footer>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  Auth.init();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  }
+</script>
+</body>
+</html>

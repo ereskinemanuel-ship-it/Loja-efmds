@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produto — E.F.M.D.S</title>
+  <link rel="icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .breadcrumb { display:flex; align-items:center; gap:10px; color:var(--text-3); font-size:0.85rem; margin-bottom:18px; }
+    .breadcrumb a { color:var(--text-2); }
+    .breadcrumb a:hover { color:var(--gold); }
+    .product-detail { display:grid; grid-template-columns: 1fr 1fr; gap:50px; align-items:start; }
+    .product-detail h1 { font-size:2.1rem; margin-bottom:10px; }
+    .rating { display:flex; align-items:center; gap:8px; color:var(--gold); margin-bottom:16px; }
+    .rating span:last-child { color:var(--text-3); font-size:0.85rem; }
+    .category-badge { display:inline-block; background:var(--card); color:var(--gold); padding:6px 14px; border-radius:20px; font-size:0.75rem; text-transform:uppercase; margin-bottom:14px; }
+    .price-box { background:var(--card); border-radius:16px; padding:20px; margin-bottom:18px; border:1px solid rgba(255,255,255,0.04); }
+    .price-label { font-size:0.7rem; color:var(--text-3); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px; }
+    .price-main { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .price-main .current { font-size:1.9rem; font-weight:800; color:var(--gold); }
+    .price-main .old { font-size:1.1rem; color:var(--text-3); text-decoration:line-through; }
+    .price-main .status-badge { background:var(--card-2); color:var(--text); padding:6px 12px; border-radius:20px; font-size:0.75rem; }
+    .price-main .status-badge.vendido { background:#7f1d1d; }
+    .price-main .status-badge.esgotado { background:#7f1d1d; }
+    .price-main .status-badge.disponivel { background:#14532d; }
+    .price-note { font-size:0.8rem; color:var(--text-3); margin-top:8px; }
+    .short-desc { color:var(--text-2); margin-bottom:22px; line-height:1.6; }
+    .qty-row { display:flex; align-items:center; gap:18px; margin-bottom:18px; }
+    .qty-control { display:flex; align-items:center; background:var(--bg-2); border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,0.08); }
+    .qty-control button { width:40px; height:40px; background:transparent; border:none; color:var(--text); font-size:1.1rem; cursor:pointer; }
+    .qty-control input { width:50px; text-align:center; background:transparent; border:none; color:var(--text); font-size:1rem; }
+    .stock-info { font-size:0.8rem; color:var(--text-2); }
+    .ref-info { font-size:0.8rem; color:var(--text-3); margin-top:14px; }
+    .action-btns { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+    .trust-badges { display:grid; grid-template-columns: repeat(3,1fr); gap:14px; margin-bottom:30px; }
+    .trust-badge { background:var(--card); border-radius:12px; padding:16px; text-align:center; border:1px solid rgba(255,255,255,0.04); }
+    .trust-badge .icon { font-size:1.4rem; margin-bottom:8px; }
+    .trust-badge strong { display:block; font-size:0.85rem; }
+    .info-tabs { display:flex; gap:8px; margin-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .info-tabs button { background:transparent; border:none; color:var(--text-3); padding:12px 18px; font-size:0.85rem; cursor:pointer; border-bottom:2px solid transparent; }
+    .info-tabs button.active { color:var(--gold); border-color:var(--gold); }
+    .info-panel { background:var(--card); border-radius:16px; padding:24px; display:none; }
+    .info-panel.active { display:block; }
+    .specs-table { width:100%; }
+    .specs-table tr { border-bottom:1px solid rgba(255,255,255,0.04); }
+    .specs-table td { padding:14px 0; font-size:0.9rem; }
+    .specs-table td:first-child { color:var(--text-2); }
+    .specs-table td:last-child { text-align:right; font-weight:600; }
+    .gallery-main { position:relative; width:100%; height:460px; border-radius:20px; overflow:hidden; background:var(--card); }
+    .gallery-main img { width:100%; height:100%; object-fit:cover; }
+    .gallery-caption { position:absolute; bottom:16px; left:16px; background:rgba(0,0,0,0.65); padding:6px 12px; border-radius:8px; font-size:0.8rem; }
+    @media(max-width:900px){ .product-detail { grid-template-columns:1fr; } .trust-badges { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <span>LUANDA · ANGOLA · Kz</span>
+    <span>Entregas em Angola · WhatsApp & Email</span>
+    <span>efmds.com</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="E.F.M.D.S" />
+      <div><strong>E.F.M.D.S</strong><small>tech store</small></div>
+    </a>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Buscar produtos, referências, marcas..." />
+      <button id="search-btn">🔍</button>
+    </div>
+    <div class="header-actions">
+      <span id="header-auth"></span>
+      <a href="cart.html" class="btn-cart">🛒<span id="cart-count">0</span></a>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <a href="index.html">Início</a>
+      <a href="category.html?cat=consolas">Consolas</a>
+      <a href="category.html?cat=pc">PC</a>
+      <a href="category.html?cat=cameras">Câmera</a>
+      <a href="category.html?cat=telefones">Telefone</a>
+      <a href="category.html?cat=gpu">Placa de Vídeo</a>
+      <a href="category.html?cat=placas-mae">Placa Mãe</a>
+      <a href="category.html?cat=jogos">Jogos (Discos)</a>
+      <a href="category.html?cat=ram">Memória RAM</a>
+      <a href="services.html">Prestação de Serviços</a>
+      <a href="order.html">Encomenda</a>
+      <a href="contact.html">Sobre Nós</a>
+    </div>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb" id="breadcrumb"></div>
+  </div>
+</section>
+
+<section class="page-content">
+  <div class="container">
+    <div class="product-detail" id="product-detail">
+      <div class="gallery">
+        <div class="gallery-main">
+          <img id="main-image" src="" alt="" />
+          <button class="gallery-nav prev" id="prev-img">‹</button>
+          <button class="gallery-nav next" id="next-img">›</button>
+          <span class="gallery-counter" id="img-counter">1/1</span>
+          <span class="gallery-caption" id="img-caption">Vista Frontal</span>
+        </div>
+        <div class="gallery-thumbs" id="thumbs"></div>
+      </div>
+
+      <div class="product-info">
+        <span class="category-badge" id="p-category"></span>
+        <h1 id="p-name"></h1>
+        <div class="rating" id="p-rating"></div>
+
+        <div class="price-box">
+          <div class="price-label">PREÇO</div>
+          <div class="price-main" id="p-price-wrap"></div>
+          <div class="price-note">Preço inclui IVA. Entrega mediante consulta.</div>
+        </div>
+
+        <p class="short-desc" id="p-desc"></p>
+
+        <div class="qty-row">
+          <div class="qty-control">
+            <button id="qty-minus">−</button>
+            <input type="text" id="qty-input" value="1" readonly />
+            <button id="qty-plus">+</button>
+          </div>
+          <span class="stock-info" id="p-stock">STOCK: 1</span>
+        </div>
+
+        <div class="action-btns" id="p-actions"></div>
+
+        <div class="ref-info" id="p-ref-wrap">Referência: <span id="p-ref"></span></div>
+
+        <div class="trust-badges">
+          <div class="trust-badge"><div class="icon">🚚</div><strong>Entrega Rápida</strong></div>
+          <div class="trust-badge"><div class="icon">🛡️</div><strong>Garantia 2 Anos</strong></div>
+          <div class="trust-badge"><div class="icon">🔄</div><strong>Devolução Fácil</strong></div>
+        </div>
+
+        <div class="info-tabs">
+          <button class="active" data-tab="tab-specs">Especificações</button>
+          <button data-tab="tab-box">O que vem na Caixa</button>
+          <button data-tab="tab-desc">Descrição</button>
+        </div>
+        <div class="info-panel active" id="tab-specs">
+          <table class="specs-table" id="specs-list"></table>
+        </div>
+        <div class="info-panel" id="tab-box">
+          <p id="tab-box-content"></p>
+        </div>
+        <div class="info-panel" id="tab-desc">
+          <p id="tab-desc-content"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><img src="images/logo.png" alt="E.F.M.D.S" /><strong>E.F.M.D.S</strong></a>
+      <p id="footer-tagline">A melhor tecnologia em Angola.</p>
+    </div>
+    <div class="footer-col"><h4>CATEGORIAS</h4><ul id="footer-cats"></ul></div>
+    <div class="footer-col"><h4>APOIO AO CLIENTE</h4>
+      <ul><li><a href="services.html">Prestação de Serviços</a></li><li><a href="order.html">Venda por Encomenda</a></li><li><a href="contact.html">Sobre Nós</a></li><li><a href="contact.html">Contactos</a></li></ul>
+    </div>
+    <div class="footer-col"><h4>CONTACTOS</h4><p id="footer-contacts"></p></div>
+  </div>
+  <div class="footer-bottom"><div class="container">© 2026 E.F.M.D.S · efmds.com · Todos os direitos reservados · LUANDA · ANGOLA</div></div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script>Auth.init();</script>
+<script>
+(function(){
+  const id = new URLSearchParams(location.search).get('id');
+  const p = DB.products.find(x => x.id === id);
+  if (!p) { document.getElementById('product-detail').innerHTML = '<p class="empty">Produto não encontrado.</p>'; return; }
+
+  const cat = DB.categories.find(c => c.id === p.categoryId);
+  document.getElementById('breadcrumb').innerHTML = `<a href="index.html">Início</a> <span>›</span> <a href="category.html?cat=${cat?cat.slug:''}">${cat?cat.name:'Categoria'}</a> <span>›</span> <span style="color:var(--text);">${p.name}</span>`;
+
+  document.getElementById('p-category').textContent = cat ? cat.name : 'Produto';
+  document.getElementById('p-name').textContent = p.name;
+
+  // rating placeholder (consistente com screenshot)
+  const rating = 4.0, reviews = 24;
+  document.getElementById('p-rating').innerHTML = '★★★★☆ '.repeat(1).slice(0,9) + `<span>(${rating.toFixed(1)} · ${reviews} avaliações)</span>`;
+
+  const badgeText = p.badge || (p.status==='esgotado'?'Esgotado':p.status==='vendido'?'Vendido':p.status==='disponivel'?'Disponível':'');
+  const badgeClass = p.status==='esgotado'||p.status==='vendido'?'esgotado':'disponivel';
+  const old = p.oldPrice ? `<span class="old">${fmtKz(p.oldPrice)}</span>` : '';
+  const discount = (p.oldPrice && p.price < p.oldPrice) ? `<span class="status-badge disponivel">-${Math.round((1-p.price/p.oldPrice)*100)}% OFF</span>` : '';
+  const statusBadge = `<span class="status-badge ${badgeClass}">${badgeText}</span>`;
+  document.getElementById('p-price-wrap').innerHTML = `<span class="current">${fmtKz(p.price)}</span> ${old} ${discount} ${statusBadge}`;
+
+  document.getElementById('p-desc').textContent = p.description || '';
+  document.getElementById('p-stock').textContent = `STOCK: ${p.status==='disponivel'?Math.max(1, Math.floor(Math.random()*5)+1):0}`;
+  document.getElementById('p-ref').textContent = p.ref;
+
+  const actions = document.getElementById('p-actions');
+  if(p.status==='disponivel'){
+    actions.innerHTML = `<button class="btn-gold" id="btn-cart">🛒 Adicionar ao carrinho</button><a class="btn-outline-light" id="btn-order" href="order.html?ref=${encodeURIComponent(p.ref)}">📦 Encomendar</a>`;
+    document.getElementById('btn-cart').onclick = () => Cart.add(p.id, +document.getElementById('qty-input').value);
+  } else {
+    actions.innerHTML = `<button class="btn-gold" disabled style="opacity:0.6;">🚫 Indisponível</button><a class="btn-outline-light" href="order.html?ref=${encodeURIComponent(p.ref)}">📦 Encomendar</a>`;
+  }
+
+  let idx = 0;
+  const imgs = p.images.length ? p.images : [PLACEHOLDER(p.name)];
+  const captions = ['Vista Frontal','Vista Lateral','Vista Traseira','Detalhe','Caixa'];
+  function renderImg(){
+    document.getElementById('main-image').src = imgs[idx];
+    document.getElementById('img-counter').textContent = (idx+1)+'/'+imgs.length;
+    document.getElementById('img-caption').textContent = captions[idx] || 'Imagem '+(idx+1);
+    document.querySelectorAll('.gallery-thumbs img').forEach((el,i) => el.classList.toggle('active', i===idx));
+  }
+  document.getElementById('thumbs').innerHTML = imgs.map((src,i) => `<img src="${src}" data-i="${i}" />`).join('');
+  renderImg();
+  document.getElementById('prev-img').onclick = () => { idx=(idx-1+imgs.length)%imgs.length; renderImg(); };
+  document.getElementById('next-img').onclick = () => { idx=(idx+1)%imgs.length; renderImg(); };
+  document.getElementById('thumbs').onclick = e => { if(e.target.tagName==='IMG'){ idx=+e.target.dataset.i; renderImg(); }};
+
+  const qty = document.getElementById('qty-input');
+  document.getElementById('qty-plus').onclick = () => qty.value = Math.min(10, +qty.value + 1);
+  document.getElementById('qty-minus').onclick = () => qty.value = Math.max(1, +qty.value - 1);
+
+  // tabs
+  document.querySelectorAll('.info-tabs button').forEach(btn=>{
+    btn.onclick = ()=>{
+      document.querySelectorAll('.info-tabs button').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.info-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    };
+  });
+
+  document.getElementById('specs-list').innerHTML = Object.entries(p.specs||{}).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  document.getElementById('tab-box-content').innerHTML = `<ul style="list-style:none;line-height:2;"><li>✓ ${p.name} original</li><li>✓ Cabos e acessórios essenciais</li><li>✓ Manual do utilizador (quando aplicável)</li><li>✓ Garantia E.F.M.D.S</li></ul>`;
+  document.getElementById('tab-desc-content').textContent = p.description || 'Produto de qualidade disponível na E.F.M.D.S com garantia e suporte em Angola.';
+
+  // footer
+  const cfg = DB.config;
+  document.getElementById('footer-tagline').textContent = cfg.subTagline;
+  document.getElementById('footer-contacts').innerHTML = `<span>📍 ${cfg.address}</span><br><span>📞 ${cfg.phone}</span><br><span>✉️ ${cfg.email}</span>`;
+  if(document.getElementById('footer-cats')) document.getElementById('footer-cats').innerHTML = DB.categories.map(c=>`<li><a href="category.html?cat=${c.slug}">${c.name}</a></li>`).join('');
+
+  Cart.updateCount();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "E.F.M.D.S Tech Store",
+  "short_name": "E.F.M.D.S",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#050a14",
+  "theme_color": "#d4a85a",
+  "icons": [
+    { "src": "images/logo.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
